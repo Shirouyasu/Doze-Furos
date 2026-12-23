@@ -1,0 +1,7 @@
+# gerado por iphone/construir.py
+iphone/site/
+doze-furos-iphone.zip
+__pycache__/
+node_modules/
+.env*
+.DS_Store

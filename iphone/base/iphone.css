@@ -1,0 +1,20 @@
+/* Só na versão da Tela de Início */
+@font-face{font-family:"Atkinson Hyperlegible Next";font-weight:400 700;font-display:swap;src:url(fontes/atkinson-ext.woff2) format("woff2");unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+1E00-1E9F,U+20A0-20AB,U+20AD-20C4,U+2113}
+@font-face{font-family:"Atkinson Hyperlegible Next";font-weight:400 700;font-display:swap;src:url(fontes/atkinson.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215}
+@font-face{font-family:Lexend;font-weight:500 700;font-display:swap;src:url(fontes/lexend-ext.woff2) format("woff2");unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+1E00-1E9F,U+20A0-20AB,U+20AD-20C4,U+2113}
+@font-face{font-family:Lexend;font-weight:500 700;font-display:swap;src:url(fontes/lexend.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215}
+
+/* margens da câmera, dos cantos e da barra de baixo */
+:root{--mt:env(safe-area-inset-top,0px);--mb:env(safe-area-inset-bottom,0px);--me:env(safe-area-inset-left,0px);--md:env(safe-area-inset-right,0px)}
+body{padding-left:var(--me);padding-right:var(--md);-webkit-tap-highlight-color:rgb(35 64 180/.18)}
+header.top{padding-top:var(--mt)}
+dialog{max-height:calc(100vh - 2rem - var(--mt) - var(--mb));max-height:calc(100dvh - 2rem - var(--mt) - var(--mb));max-width:calc(100vw - 2rem - var(--me) - var(--md))}
+#toast{bottom:calc(6rem + var(--mb));max-width:calc(100vw - 2rem - var(--me) - var(--md))}
+button,.btn,.chip,summary,nav.main a,.brand{-webkit-touch-callout:none;-webkit-user-select:none;user-select:none}
+@media(max-width:1100px){nav.main{padding-left:calc(.25rem + var(--me));padding-right:calc(.25rem + var(--md));padding-bottom:max(.25rem,calc(var(--mb) - .4rem))}body{padding-bottom:calc(4.4rem + var(--mb))}}
+@media(max-width:1000px){.playing-view .now{padding-top:calc(.6rem + var(--mt))}.playing-view .now .sai{top:calc(.2rem + var(--mt))}
+ body.tocando .trans,:root[data-size="3"] body.tocando .trans .keys{border-bottom:max(0px,calc(var(--mb) - .4rem)) solid var(--bg)}}
+@media(max-width:1000px) and (max-height:620px){body.playing-view .trans .keys{border-bottom:max(0px,calc(var(--mb) - .4rem)) solid var(--bg)}}
+
+/* cartão de instalação */
+.inst{background:var(--panel);border-bottom:2px solid var(--ink);padding:1.2rem 0}.dentro .inst,.inst[hidden]{display:none}.inst h2{margin-bottom:.4rem}.inst ol{margin:.4rem 0 1rem;padding-left:1.4rem;display:grid;gap:.45rem}.inst svg{width:1.35rem;height:1.35rem;vertical-align:-.25rem;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
