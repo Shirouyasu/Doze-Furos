@@ -1,0 +1,19 @@
+{
+  "name": "encyclerina",
+  "productName": "Encyclerina",
+  "version": "1.0.0",
+  "description": "Curso de ocarina de 12 furos",
+  "author": "Encyclerina",
+  "private": true,
+  "main": "main.js",
+  "scripts": { "teste": "node teste.js", "montar": "electron-builder --win nsis --x64 --publish never" },
+  "devDependencies": { "electron": "45.8.2", "electron-builder": "26.18.0", "playwright-core": "1.56.0" },
+  "build": {
+    "appId": "br.encyclerina.app",
+    "files": ["main.js", "site/**"],
+    "electronLanguages": ["pt-BR", "en-US"],
+    "electronFuses": { "runAsNode": false, "enableNodeOptionsEnvironmentVariable": false, "onlyLoadAppFromAsar": true, "enableEmbeddedAsarIntegrityValidation": true },
+    "win": { "icon": "icone.png", "target": "nsis" },
+    "nsis": { "oneClick": true, "perMachine": false, "createDesktopShortcut": "always", "runAfterFinish": true, "installerLanguages": ["pt_BR"], "language": "1046", "artifactName": "Encyclerina-Instalador.exe", "deleteAppDataOnUninstall": false }
+  }
+}

@@ -5,3 +5,6 @@ __pycache__/
 node_modules/
 .env*
 .DS_Store
+windows/site/
+windows/saida/
+windows/dist/

@@ -38,7 +38,7 @@ def pagina():
 <meta name="format-detection" content="telephone=no,date=no,address=no,email=no">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-title" content="Doze furos">
+<meta name="apple-mobile-web-app-title" content="Encyclerina">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="theme-color" media="(prefers-color-scheme: light)" content="#ffffff">
 <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#11132a">
@@ -80,7 +80,7 @@ def main():
     (SITE / 'fontes' / 'LICENCAS.txt').write_text('\n\n'.join(f'{t}\n\n{(BASE / "fontes" / f).read_text()}' for t, f in
                                                   [('Atkinson Hyperlegible Next', 'ofl-atkinson.txt'), ('Lexend', 'ofl-lexend.txt')]))
     (SITE / 'manifest.webmanifest').write_text(json.dumps({
-        'id': './', 'name': 'Doze furos', 'short_name': 'Doze furos', 'description': 'Curso de ocarina de 12 furos', 'lang': 'pt-BR', 'dir': 'ltr',
+        'id': './', 'name': 'Encyclerina', 'short_name': 'Encyclerina', 'description': 'Curso de ocarina de 12 furos', 'lang': 'pt-BR', 'dir': 'ltr',
         'start_url': './', 'scope': './', 'display': 'standalone', 'background_color': '#ffffff', 'theme_color': '#ffffff',
         'icons': [{'src': 'icones/192.png', 'sizes': '192x192', 'type': 'image/png'}, {'src': 'icones/512.png', 'sizes': '512x512', 'type': 'image/png'},
                   {'src': 'icones/512-recorte.png', 'sizes': '512x512', 'type': 'image/png', 'purpose': 'maskable'}]}, ensure_ascii=False, indent=1))

@@ -1,4 +1,4 @@
-/* Doze furos: telas, player, afinador e progresso. */
+/* Encyclerina: telas, player, afinador e progresso. */
 {
 const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
 const main = $('#conteudo'), live = $('#live');

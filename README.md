@@ -1,4 +1,4 @@
-# Doze furos
+# Encyclerina
 
 Curso de ocarina de 12 furos em português: 36 aulas em três níveis, músicas em domínio público com partitura e digitação, afinador, treinos e revisão ilustrada. Funciona no iPhone como app da Tela de Início, sem internet.
 
@@ -13,6 +13,10 @@ Curso de ocarina de 12 furos em português: 36 aulas em três níveis, músicas 
 ## Instalar no iPhone
 
 Abra o endereço do site no Safari, toque em Compartilhar e em "Adicionar à Tela de Início". Só a instalação precisa de internet.
+
+## Windows
+
+`windows/` embrulha o mesmo app num programa com instalador (Electron). O fluxo `.github/workflows/windows.yml` monta, instala e testa numa máquina Windows a cada envio para o ramo `windows`.
 
 ## Créditos
 
