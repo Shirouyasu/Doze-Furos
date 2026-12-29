@@ -55,34 +55,38 @@ const Partitura = ({ GLIFOS, mini, esc, nome, cheio }) => {
     if (!o.pauta) return { s: s.join(''), h: sem };
     /* grupos de colcheias dentro do mesmo tempo */
     const U = UN[p.m] || 1, haste = new Map(), grupos = []; let G = null, chave;
-    for (const b of l.g) { G = null; const z0 = p.ana && !b.b ? 0 : p.ini[b.b]; for (let i = b.a; i <= b.z; i++) { const n = N[i], c = Math.floor((n.s - z0 + 1e-3) / U); if (n.m == null || !niv(n.d)) { G = null; continue; } if (G && chave === c) G.push(i); else { G = [i]; chave = c; grupos.push(G); } } }
+    for (const b of l.g) { G = null; const z0 = p.ana && !b.b ? 0 : p.ini[b.b]; for (let i = b.a; i <= b.z; i++) { const n = N[i], c = Math.floor((n.s - z0 + 1e-3) / U); if (n.m == null || !niv(n.v)) { G = null; continue; } if (G && chave === c) G.push(i); else { G = [i]; chave = c; grupos.push(G); } } }
     for (const g of grupos) if (g.length > 1) {
       const gs = g.map(i => N[i].g), cima = 4 - Math.min(...gs) > Math.max(...gs) - 4, q = cima ? -1 : 1, px = i => X.get(i) - q * rx * .9, a = g[0], z = g.at(-1), dx = px(z) - px(a); let inc = (y(N[z].g) - y(N[a].g)) * .5 / dx; inc = Math.max(-.16, Math.min(.16, inc)); if (Math.abs(inc * dx) > e) inc = Math.sign(inc) * e / dx;
       let y0 = null; for (const i of g) { const v = y(N[i].g) + q * 2.9 * e - inc * (px(i) - px(a)); y0 = y0 == null ? v : cima ? Math.min(y0, v) : Math.max(y0, v); }
       const yb = x => y0 + inc * (x - px(a)), viga = (x1, x2, k) => { const d = -q * k * .72 * e, h = -q * .46 * e; s.push(`<path fill="currentColor" d="M${r1(x1)} ${r1(yb(x1) + d)}L${r1(x2)} ${r1(yb(x2) + d)}V${r1(yb(x2) + d + h)}L${r1(x1)} ${r1(yb(x1) + d + h)}Z"/>`); }, m = .6 * K;
       for (const i of g) { haste.set(i, [cima, yb(px(i))]); vai(yb(px(i))); } viga(px(a) - m, px(z) + m, 0);
-      for (let k = 2; k <= 3; k++) for (let i = 0; i < g.length; i++) if (niv(N[g[i]].d) >= k) { let j = i; while (j + 1 < g.length && niv(N[g[j + 1]].d) >= k) j++; if (j > i) viga(px(g[i]) - m, px(g[j]) + m, k - 1); else if (i) viga(px(g[i]) - e, px(g[i]) + m, k - 1); else viga(px(g[i]) - m, px(g[i]) + e, k - 1); i = j; }
+      for (let k = 2; k <= 3; k++) for (let i = 0; i < g.length; i++) if (niv(N[g[i]].v) >= k) { let j = i; while (j + 1 < g.length && niv(N[g[j + 1]].v) >= k) j++; if (j > i) viga(px(g[i]) - m, px(g[j]) + m, k - 1); else if (i) viga(px(g[i]) - e, px(g[i]) + m, k - 1); else viga(px(g[i]) - m, px(g[i]) + e, k - 1); i = j; }
     }
     const usados = {};
     for (const c of l.cel) {
       const n = N[c.i], x = X.get(c.i), b = p.compassos.includes(c.i); if (b) for (const k in usados) delete usados[k];
       if (n.m == null) {
         if (n.d >= p.comp - .01 || n.d >= 4) s.push(`<rect x="${r1(x - 5.5 * K)}" y="${r1(y(6))}" width="${r1(11 * K)}" height="${r1(e / 2)}" fill="currentColor"/>`);
-        else if (n.d >= 2) s.push(`<rect x="${r1(x - 5.5 * K)}" y="${r1(y(4) - e / 2)}" width="${r1(11 * K)}" height="${r1(e / 2)}" fill="currentColor"/>`, li(x - 7.5 * K, y(4), x + 7.5 * K, y(4), 1.2 * K));
-        else if (n.d >= 1) s.push(gl('restQuarter', x - 5 * K, y(4))); else if (niv(n.d) > 1) s.push(gl('rest8th', x - 3 * K, y(4)), gl('rest8th', x - 5.4 * K, y(4) + e)); else s.push(gl('rest8th', x - 5 * K, y(4)));
+        else if (n.v >= 2) s.push(`<rect x="${r1(x - 5.5 * K)}" y="${r1(y(4) - e / 2)}" width="${r1(11 * K)}" height="${r1(e / 2)}" fill="currentColor"/>`, li(x - 7.5 * K, y(4), x + 7.5 * K, y(4), 1.2 * K));
+        else if (n.v >= 1) s.push(gl('restQuarter', x - 5 * K, y(4))); else if (niv(n.v) > 1) s.push(gl('rest8th', x - 3 * K, y(4)), gl('rest8th', x - 5.4 * K, y(4) + e)); else s.push(gl('rest8th', x - 5 * K, y(4)));
         if ([1.5, .75, 3].includes(n.d) && n.d < p.comp) s.push(`<circle cx="${r1(x + 8 * K)}" cy="${r1(y(5))}" r="${r1(1.6 * K)}" fill="currentColor"/>`); continue;
       }
       const yy = y(n.g), h = haste.get(c.i), cima = h ? h[0] : n.g < 4, xs = x + (cima ? 1 : -1) * rx * .9, yf = h ? h[1] : yy + (cima ? -1 : 1) * 3.2 * e;
       vai(yy + ry); if (n.d < 4) vai(yf);
       for (let q = -2; q >= n.g; q -= 2) s.push(li(x - 9.5 * K, y(q), x + 9.5 * K, y(q), 1.3 * K));
-      s.push(`<ellipse cx="${r1(x)}" cy="${r1(yy)}" rx="${r1(rx)}" ry="${r1(ry)}" transform="rotate(-20 ${r1(x)} ${r1(yy)})" ${n.d >= 2 ? `fill="none" stroke="currentColor" stroke-width="${r1(1.9 * K)}"` : 'fill="currentColor"'}/>`);
-      if (n.d < 4) s.push(li(xs, yy + (cima ? -1 : 1) * .8 * K, xs, yf, 1.3 * K)); if (!h && niv(n.d)) s.push(gl((niv(n.d) > 1 ? 'flag16th' : 'flag8th') + (cima ? 'Up' : 'Down'), xs - .6 * K, yf, .92));
+      s.push(`<ellipse cx="${r1(x)}" cy="${r1(yy)}" rx="${r1(rx)}" ry="${r1(ry)}" transform="rotate(-20 ${r1(x)} ${r1(yy)})" ${n.v >= 2 ? `fill="none" stroke="currentColor" stroke-width="${r1(1.9 * K)}"` : 'fill="currentColor"'}/>`);
+      if (n.d < 4) s.push(li(xs, yy + (cima ? -1 : 1) * .8 * K, xs, yf, 1.3 * K)); if (!h && niv(n.v)) s.push(gl((niv(n.v) > 1 ? 'flag16th' : 'flag8th') + (cima ? 'Up' : 'Down'), xs - .6 * K, yf, .92));
       if ([6, 3, 1.5, .75, .375].includes(n.d)) s.push(`<circle cx="${r1(x + 9.6 * K)}" cy="${r1(yy - (n.g % 2 ? 0 : e / 2))}" r="${r1(1.6 * K)}" fill="currentColor"/>`);
       if (n.ac && !n.lig) { s.push(gl(n.ac === '#' ? 'accidentalSharp' : 'accidentalFlat', x - 16.5 * K, yy, .9)); usados[n.g] = 1; }
       else if (!n.lig && usados[n.g]) { delete usados[n.g]; const v = (a, b, c, d, w) => li(x - 12.5 * K + a * e, yy + b * e, x - 12.5 * K + c * e, yy + d * e, w * K); s.push(v(-.28, -1.25, -.28, .62, 1.2), v(.28, -.62, .28, 1.25, 1.2), v(-.28, -.38, .28, -.58, 2.6), v(-.28, .58, .28, .38, 2.6)); }
       if (n.lig || N[c.i + 1]?.lig) { const v = cima ? 1 : -1, arco = (x1, x2) => s.push(`<path d="M${r1(x1)} ${r1(yy + v * 6 * K)}Q${r1((x1 + x2) / 2)} ${r1(yy + v * 12.5 * K)} ${r1(x2)} ${r1(yy + v * 6 * K)}" fill="none" stroke="currentColor" stroke-width="${r1(1.6 * K)}"/>`);
         if (n.lig) arco(X.has(c.i - 1) ? X.get(c.i - 1) + 5 * K : l.cel[0].x - (l.cl ? 0 : 0) + 1 * K, x - 5 * K); if (N[c.i + 1]?.lig && !X.has(c.i + 1)) arco(x + 5 * K, l.w - 2 * K); }
     }
+    /* tercinas: o 3 por cima do grupo, com colchete quando não há barra ligando */
+    let R = [], soma = 0; for (const c of l.cel) { const n = N[c.i]; if (!n.ter || R.length && n.bar !== N[R[0]].bar) { R = []; soma = 0; if (!n.ter) continue; } R.push(c.i); soma += n.d; if (Math.abs(soma * 2 - Math.round(soma * 2)) > .01) continue;
+      const topo = Math.min(y(8), ...R.map(i => N[i].m == null ? y(6) : Math.min(y(N[i].g) - ry, haste.has(i) ? haste.get(i)[1] : N[i].g < 4 ? y(N[i].g) - 3.2 * e : 1e9))) - 4 * K, a = X.get(R[0]) - 5 * K, z = X.get(R.at(-1)) + 5 * K, x = (a + z) / 2, ligada = grupos.some(g => R.every(i => g.includes(i)));
+      s.push(`<text x="${r1(x)}" y="${r1(topo)}" font-size="${r1(13 * K)}" text-anchor="middle" class="tq">3</text>`); if (!ligada) { const yc = topo - 4.5 * K; s.push(li(a, yc, x - 7 * K, yc, 1.2 * K), li(x + 7 * K, yc, z, yc, 1.2 * K), li(a, yc, a, yc + 4 * K, 1.2 * K), li(z, yc, z, yc + 4 * K, 1.2 * K)); } vai(topo - 10 * K); R = []; soma = 0; }
     /* hastes que sobem demais empurram a pauta, para não tocar nas cifras */
     if (alto < T - 3 * K && T === 20 * K) return desenha(p, l, K, o, ult, 2 * T - 3 * K - alto);
     return { s: s.join(''), h: Math.max(T + 47 * K, baixo + 5 * K) };
@@ -97,7 +101,7 @@ const Partitura = ({ GLIFOS, mini, esc, nome, cheio }) => {
 
   return function monta(p, W, K, o) {
     const m = mede(p, W, K, o), N = p.notas, partes = p.partes || [{ i: 0 }], total = {}, de = [], lin = [], cel = []; for (const q of partes) total[q.t] = (total[q.t] || 0) + 1; let html = '';
-    const frac = d => ({ .25: '¼', .5: '½', .75: '¾', 1.5: '1½', 2.5: '2½' })[d] || String(+d.toFixed(2)), nb = b => p.ana ? b : b + 1;
+    const frac = d => ({ [1 / 6]: '⅙', [1 / 3]: '⅓', [2 / 3]: '⅔', .25: '¼', .5: '½', .75: '¾', 1.5: '1½', 2.5: '2½' })[d] || String(+d.toFixed(2)), nb = b => p.ana ? b : b + 1;
     m.L.forEach((l, k) => {
       const b0 = l.g[0], q = b0.ini ? partes.findIndex(q => q.i === b0.b) : -1, px = m.L[k + 1]?.g[0], ult = k === m.L.length - 1 ? 'fim' : px.ini && partes.some(q => q.i === px.b) ? 'parte' : '';
       if (q >= 0 && partes[q].t) { const r = partes[q]; html += `<div class="pt" id="parte-${q}"><h3>${esc(r.t.length === 1 ? 'Parte ' + r.t : r.t)}${total[r.t] > 1 ? ` <span>${r.v}ª vez</span>` : ''}</h3><button type="button" data-rp="${q}" aria-pressed="false">Repetir<span class="vh"> ${esc(r.t)}${total[r.t] > 1 ? `, ${r.v}ª vez` : ''}</span></button></div>`; }

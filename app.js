@@ -102,14 +102,16 @@ const grande = (m, rot = true) => `<svg class="fing" viewBox="0 -9 240 146" role
 const mini = m => `<svg class="mini" viewBox="19 17 186 77" aria-hidden="true">${Object.keys(FUROS).map(h => circ(h, furos(m).includes(h), FUROS[h].sub ? 5.4 : 9.6)).join('')}</svg>`;
 
 /* ---------- Leitura das peças ---------- */
+/* tercinas vêm escritas com três casas: :0.333, :0.667 e :0.167 viram um terço, dois terços e um sexto exatos */
+const terco = d => [1 / 6, 1 / 3, 2 / 3].find(x => Math.abs(x - d) < .002) ?? d;
 const LET = { C: 0, D: 2, E: 4, F: 5, G: 7, A: 9, B: 11 }, GRAU = 'CDEFGAB';
 function ler(p) {
   if (p.notas) return p;
   const barras = p.n.split('|').map(b => b.trim().split(/\s+/)), silabas = p.l?.split(/\s+/), notas = [], compassos = [], comp = COMP[p.m], k = p.k || { '6/8': 1.5, '3/8': .5 }[p.m] || 1;
-  const dur = b => b.reduce((s, t) => s + +(t.split(':')[1] || 1), 0), ana = dur(barras[0]) < comp - .01 && barras.length > 1 ? dur(barras[0]) : 0; let s = -ana, si = 0, base = null; const ini = [];
+  const dur = b => b.reduce((s, t) => s + terco(+(t.split(':')[1] || 1)), 0), ana = dur(barras[0]) < comp - .01 && barras.length > 1 ? dur(barras[0]) : 0; let s = -ana, si = 0, base = null; const ini = [];
   barras.forEach((b, bi) => { compassos.push(notas.length); ini.push(s); b.forEach((t, ti) => {
     const m = t.match(/^([A-Gr~])([#b]?)([',]?)(?::([\d.]+))?$/); if (!m) throw Error((p.id || '') + ': ' + t);
-    const d = +(m[4] || 1), n = { d, s, bar: bi, ini: ti === 0 };
+    const d = terco(+(m[4] || 1)), n = { d, s, bar: bi, ini: ti === 0 }; if (/^0?\.(333|667|167)$/.test(m[4])) n.ter = true; n.v = n.ter ? d * 1.5 : d; /* v é a figura escrita */
     if (m[1] === '~') { if (base) { Object.assign(n, { m: base.m, b: base.b, g: base.g, ac: '', lig: true }); base.som += d; } }
     else if (m[1] !== 'r') { const o = m[3] === "'" ? 6 : m[3] === ',' ? 4 : 5; n.m = 12 * (o + 1) + LET[m[1]] + (m[2] === '#' ? 1 : m[2] === 'b' ? -1 : 0); n.b = m[2] === 'b'; n.ac = m[2]; n.g = (o - 1) * 7 + GRAU.indexOf(m[1]) - 30; n.som = d; if (silabas) n.l = silabas[si++] || ''; base = n; } else base = null;
     s += d; notas.push(n); }); });
@@ -488,7 +490,7 @@ function telaPeca(id) {
 }
 
 /* ---------- Navegação ---------- */
-const api = { $, $$, main, esc, limita, dizer, aviso, pref, nome, cheio, reg, cobrir, furos, grande, mini, pauta, cab, circ, semMic, marca, setMarca, marcaDia, geradas, COMP, LET, GRAU, BEM, ler, salvar, musica, ir, get estado() { return estado; }, sair(f) { limpar = f; }, ocupa(v) { tocandoAgora = v; } };
+const api = { $, $$, main, esc, limita, dizer, aviso, pref, nome, cheio, reg, cobrir, furos, grande, mini, pauta, cab, circ, semMic, marca, setMarca, marcaDia, geradas, COMP, LET, GRAU, BEM, ler, terco, salvar, musica, ir, get estado() { return estado; }, sair(f) { limpar = f; }, ocupa(v) { tocandoAgora = v; } };
 const Folha = Partitura({ GLIFOS, mini, esc, nome, cheio }), TREINO = Treino(api), TELAS = { curso: telaCurso, musicas: telaMusicas, afinador: telaAfinador, notas: telaNotas, revisao: telaRevisao, 'jogos-e-filmes': telaLinks, ...TREINO.telas };
 const SECAO = { afinador: 'treino', bordao: 'treino', eco: 'treino', leitura: 'treino', ritmo: 'treino', escalas: 'treino', gravador: 'treino', minhas: 'musicas', notas: 'revisao' };
 /* Tela acesa: as mãos estão na ocarina, não na tela. Vale nas telas de dentro, até dez minutos depois do último toque. */
